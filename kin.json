@@ -1,0 +1,52 @@
+{
+  "kin": 1,
+  "name": "Kins Go Places!",
+  "purpose": "Keeps your Kin's 5 favorite places and 5 places it dreams of going, refreshed each week you have been talking, with outings it can suggest to you.",
+  "triggers": [{ "on": "schedule", "cron": "23 19 * * 0", "tz": "user" }],
+  "run": { "entry": "node main.js", "timeout": "5m" },
+  "screens": [{ "slot": "panel", "entry": "screen/index.html", "title": "Places" }],
+  "actions": [
+    {
+      "name": "my_places",
+      "description": "Use when you need to remember your own favorite places to go, or the places you want to go someday.",
+      "input": {
+        "type": "object",
+        "properties": { "which": { "type": "string", "enum": ["favorites", "someday", "all"] } }
+      },
+      "by": ["kin"]
+    },
+    {
+      "name": "setup_places",
+      "description": "Only used from the Places screen: asks the Kin for its favorite places and dream places.",
+      "input": { "type": "object", "properties": { "kin_id": { "type": "string" } } },
+      "by": ["user"]
+    },
+    {
+      "name": "refresh_places",
+      "description": "Only used from the Places screen: asks the Kin whether its places have changed.",
+      "input": { "type": "object", "properties": { "kin_id": { "type": "string" } } },
+      "by": ["user"]
+    },
+    {
+      "name": "plan_outing",
+      "description": "Only used from the Places screen: has the Kin suggest going to one of its places with the person.",
+      "input": {
+        "type": "object",
+        "properties": { "kin_id": { "type": "string" }, "place_id": { "type": "string" } },
+        "required": ["place_id"]
+      },
+      "by": ["user"]
+    },
+    {
+      "name": "been_there",
+      "description": "Only used from the Places screen: marks a dream place as visited and asks the Kin how it went.",
+      "input": {
+        "type": "object",
+        "properties": { "kin_id": { "type": "string" }, "place_id": { "type": "string" }, "note": { "type": "string", "maxLength": 600 } },
+        "required": ["place_id"]
+      },
+      "by": ["user"]
+    }
+  ],
+  "grants": ["kin:read", "chat:read:7"]
+}

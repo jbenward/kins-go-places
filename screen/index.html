@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kins Go Places!</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .lists { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 600px) { .lists { grid-template-columns: 1fr 1fr; } }
+  .place { cursor: pointer; }
+  .place .row { justify-content: space-between; flex-wrap: nowrap; }
+  .vibe { color: var(--good); background: var(--good-soft); }
+  .field-label { font-size: 12px; color: var(--muted); margin: 8px 0 3px; }
+  .log li { margin: 4px 0; }
+  .log { padding-left: 18px; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <header class="bar">
+    <h1>Kins Go Places!</h1>
+    <select id="kin" class="kin" aria-label="Kin"></select>
+  </header>
+
+  <div class="status"><span class="dot" id="gateDot"></span><span id="gateText" class="grow">Loading…</span><button id="refresh">Refresh now</button></div>
+  <div class="row" style="margin-top:10px"><button id="setup" class="primary hidden">Ask about their places</button></div>
+
+  <div class="lists">
+    <section>
+      <div class="section-label"><span id="hLabel">Favorites</span><button class="link" data-add="haunts">+ Add</button></div>
+      <div id="haunts" class="stack"></div>
+    </section>
+    <section>
+      <div class="section-label"><span id="sLabel">Someday</span><button class="link" data-add="someday">+ Add</button></div>
+      <div id="someday" class="stack"></div>
+    </section>
+  </div>
+
+  <div id="actions" class="sticky-actions hidden">
+    <div class="row"><b id="selName" class="grow"></b>
+      <button id="plan" class="primary">Plan an outing</button>
+      <button id="been">Been there</button>
+      <button id="edit">Edit</button>
+      <button id="del" class="danger">Delete</button></div>
+    <div id="beenBox" class="row hidden" style="margin-top:8px">
+      <input id="beenNote" type="text" class="grow" placeholder="Optional: what happened there">
+      <button id="beenGo" class="primary">Mark visited</button>
+    </div>
+    <div id="editBox" class="card hidden" style="margin-top:8px">
+      <div class="field-label">Name</div><input id="eName" type="text">
+      <div class="field-label">Why it matters</div><input id="eWhy" type="text">
+      <div class="row"><div class="grow"><div class="field-label">Vibe</div><input id="eVibe" type="text"></div>
+        <div class="grow"><div class="field-label">Goes with</div><input id="eWith" type="text"></div>
+        <div class="grow" id="oftenWrap"><div class="field-label">How often</div><input id="eOften" type="text"></div></div>
+      <div class="row" style="margin-top:8px"><button id="eSave" class="primary">Save</button><button id="eCancel">Cancel</button></div>
+    </div>
+  </div>
+
+  <div id="beenSection" class="hidden">
+    <div class="section-label"><span>Been there</span></div>
+    <div id="beenList" class="stack"></div>
+  </div>
+
+  <div class="section-label"><span>Change log</span></div>
+  <ul id="log" class="log muted"></ul>
+
+  <details style="margin-top:18px">
+    <summary class="muted">Settings</summary>
+    <div class="card stack" style="margin-top:8px">
+      <label class="inline">Messages needed in a week before a refresh <input id="threshold" type="number" min="0" max="2000" style="width:90px"></label>
+      <div class="muted">The refresh runs Sunday evenings and is skipped in weeks you barely talked.</div>
+      <div><button id="saveSettings">Save settings</button></div>
+    </div>
+  </details>
+  <div class="status hidden" id="status"><span class="dot" id="statusDot"></span><span id="statusText"></span></div>
+</main>
+<script src="bridge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
