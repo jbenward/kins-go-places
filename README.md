@@ -24,4 +24,4 @@ Date ideas, travel roleplay, scene-setting, or just learning what your Kin loves
 
 ## Technical notes
 
-Uses `kin:read` and `chat:read:7` (only to count messages for the activity gate). One run a week, plus whatever you press. Data: `places/<kin>.json`, `state/<kin>.json`, `settings.json`; reads `shared/kin-people/<kin>.json` if present. See `HANDOFF.md` for design details.
+Uses `kin:read` and `chat:read:7` (only to count messages for the activity gate). One run a week, plus whatever you press. Data: `places/<kin>.json`, `state/<kin>.json`, `settings.json`; reads `shared/kin-people/<kin>.json` if present. See `dev/HANDOFF.md` for design details.
